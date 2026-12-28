@@ -1,0 +1,17 @@
+{
+  "name": "tempest-betaa",
+  "version": "29.0.0",
+  "description": "TEMPEST - App de optimizacion de Windows (Electron + Bun)",
+  "main": "src/main/index.js",
+  "scripts": {
+    "dev": "bun run src/main/index.js",
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "electron": "^33.0.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^25.0.0"
+  }
+}

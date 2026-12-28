@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TEMPEST 29.0 Beta</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --accent: #7c3aed; --accent2: #06b6d4; --bg: #0a0a0f; --panel: #12121a; --border: #1f1f2e; }
+  body { background: var(--bg); color: #e4e4e7; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
+  .glass { background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(6,182,212,0.04)); backdrop-filter: blur(8px); border: 1px solid var(--border); }
+  .glow { box-shadow: 0 0 40px rgba(124,58,237,0.15); }
+  .sidebar-item { transition: all .2s; }
+  .sidebar-item:hover { background: rgba(124,58,237,0.12); transform: translateX(4px); }
+  .sidebar-item.active { background: linear-gradient(90deg, rgba(124,58,237,0.25), transparent); border-left: 3px solid var(--accent); }
+  .metric-card { transition: transform .2s, box-shadow .2s; }
+  .metric-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(124,58,237,0.25); }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 4px; }
+  .titlebar { -webkit-app-region: drag; }
+  .titlebar button { -webkit-app-region: no-drag; }
+</style>
+</head>
+<body class="h-screen flex flex-col">
+  <!-- Title bar -->
+  <div class="titlebar h-10 flex items-center justify-between px-4 border-b border-[var(--border)] bg-[var(--panel)]">
+    <div class="flex items-center gap-2">
+      <div class="w-3 h-3 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 glow"></div>
+      <span class="font-bold tracking-wider text-sm">TEMPEST <span class="text-violet-400">29.0 BETA</span></span>
+    </div>
+    <div class="flex gap-2">
+      <button onclick="tempest.minimize()" class="w-8 h-6 rounded hover:bg-white/10 text-xs">─</button>
+      <button onclick="tempest.maximize()" class="w-8 h-6 rounded hover:bg-white/10 text-xs">□</button>
+      <button onclick="tempest.close()" class="w-8 h-6 rounded hover:bg-red-500/30 text-xs">✕</button>
+    </div>
+  </div>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-64 border-r border-[var(--border)] bg-[var(--panel)] p-4 flex flex-col gap-1">
+      <div class="text-xs uppercase tracking-widest text-gray-500 mb-3">Navegacion</div>
+      <a class="sidebar-item active px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>🏠</span><span>Inicio</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>⚡</span><span>Optimizer</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>🎮</span><span>Gaming Center</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>📊</span><span>Monitor</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>📸</span><span>Captura</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>🌐</span><span>Navegador</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>🎤</span><span>Voz e IA</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>🛠️</span><span>Diagnostico</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>👤</span><span>Perfil</span></a>
+      <a class="sidebar-item px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer"><span>⚙️</span><span>Ajustes</span></a>
+      <div class="mt-auto pt-4 border-t border-[var(--border)]">
+        <div class="glass rounded-lg p-3 text-xs">
+          <div class="flex items-center gap-2 mb-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="font-semibold">En linea</span></div>
+          <div class="text-gray-400">Cuenta vinculada</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-2xl font-bold">Bienvenido a TEMPEST</h1>
+          <p class="text-gray-400 text-sm">Optimiza, captura y diagnostica tu sistema en un solo lugar.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="px-4 py-2 rounded-lg glass hover:bg-white/5 text-sm">🔄 Actualizar</button>
+          <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-sm font-semibold glow">⚡ Optimizar ahora</button>
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="metric-card glass rounded-xl p-4">
+          <div class="text-xs text-gray-400 mb-1">CPU</div>
+          <div class="text-2xl font-bold text-violet-400">23%</div>
+          <div class="w-full bg-white/5 rounded-full h-1.5 mt-2"><div class="bg-violet-500 h-1.5 rounded-full" style="width:23%"></div></div>
+        </div>
+        <div class="metric-card glass rounded-xl p-4">
+          <div class="text-xs text-gray-400 mb-1">RAM</div>
+          <div class="text-2xl font-bold text-cyan-400">61%</div>
+          <div class="w-full bg-white/5 rounded-full h-1.5 mt-2"><div class="bg-cyan-500 h-1.5 rounded-full" style="width:61%"></div></div>
+        </div>
+        <div class="metric-card glass rounded-xl p-4">
+          <div class="text-xs text-gray-400 mb-1">GPU</div>
+          <div class="text-2xl font-bold text-emerald-400">45%</div>
+          <div class="w-full bg-white/5 rounded-full h-1.5 mt-2"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:45%"></div></div>
+        </div>
+        <div class="metric-card glass rounded-xl p-4">
+          <div class="text-xs text-gray-400 mb-1">Disco</div>
+          <div class="text-2xl font-bold text-amber-400">78%</div>
+          <div class="w-full bg-white/5 rounded-full h-1.5 mt-2"><div class="bg-amber-500 h-1.5 rounded-full" style="width:78%"></div></div>
+        </div>
+      </div>
+
+      <!-- Feature grid -->
+      <h2 class="text-lg font-semibold mb-3">Modulos</h2>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="glass rounded-xl p-5 metric-card">
+          <div class="text-3xl mb-2">⚡</div>
+          <div class="font-semibold">Optimizer</div>
+          <div class="text-xs text-gray-400 mt-1">Tweaks de registro, bloatware, servicios y arranque.</div>
+        </div>
+        <div class="glass rounded-xl p-5 metric-card">
+          <div class="text-3xl mb-2">🎮</div>
+          <div class="font-semibold">Gaming Center</div>
+          <div class="text-xs text-gray-400 mt-1">Perfiles GPU, resolucion, FSR y latencia.</div>
+        </div>
+        <div class="glass rounded-xl p-5 metric-card">
+          <div class="text-3xl mb-2">📸</div>
+          <div class="font-semibold">Captura</div>
+          <div class="text-xs text-gray-400 mt-1">Screenshots, grabacion y edicion rapida.</div>
+        </div>
+        <div class="glass rounded-xl p-5 metric-card">
+          <div class="text-3xl mb-2">🌐</div>
+          <div class="font-semibold">Navegador</div>
+          <div class="text-xs text-gray-400 mt-1">Navegador integrado con extensiones.</div>
+        </div>
+        <div class="glass rounded-xl p-5 metric-card">
+          <div class="text-3xl mb-2">🎤</div>
+          <div class="font-semibold">Voz e IA</div>
+          <div class="text-xs text-gray-400 mt-1">Comandos por voz, OCR e IA de imagenes.</div>
+        </div>
+        <div class="glass rounded-xl p-5 metric-card">
+          <div class="text-3xl mb-2">🛠️</div>
+          <div class="font-semibold">Diagnostico</div>
+          <div class="text-xs text-gray-400 mt-1">Salud del sistema, BSOD y reparaciones.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
